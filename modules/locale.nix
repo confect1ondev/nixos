@@ -19,5 +19,7 @@
     redhat-official-fonts
     nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
+    # Display font for waybar/mako, same one kxra.me uses for headings.
+    (google-fonts.override { fonts = [ "ChakraPetch" ]; })
   ];
 }

@@ -7,6 +7,9 @@ let
     lib.mapAttrsToList (name: cmd: ''    ["${name}"]="${cmd}"'') my.appMenu.apps
   );
 
+  # my.workspaceMenu.presets serialized as JSON for the workspace-menu script.
+  workspaceMenuJson = builtins.toJSON my.workspaceMenu.presets;
+
   lock-script = pkgs.writeShellScriptBin "lock-script" ''
   set -euo pipefail
 
@@ -71,6 +74,10 @@ let
   # Save lock start time (optional)
   date --iso-8601=seconds > /tmp/hyprlock-start || true
 
+  # Remember mute state so we can restore it on unlock, then mute.
+  PREV_MUTED=$(${pkgs.pamixer}/bin/pamixer --get-mute 2>/dev/null || echo "false")
+  ${pkgs.pamixer}/bin/pamixer --mute >/dev/null 2>&1 || true
+
   ${lib.optionalString (my.hardware.hasLiquidctl) ''
     # Mark as locked
     touch "$LOCK_STATE_FILE"
@@ -87,6 +94,11 @@ let
 
   # Wait for unlock
   wait "$HLPID" || true
+
+  # Restore pre-lock mute state.
+  if [ "$PREV_MUTED" = "false" ]; then
+    ${pkgs.pamixer}/bin/pamixer --unmute >/dev/null 2>&1 || true
+  fi
 
   ${lib.optionalString (my.hardware.hasLiquidctl) ''
     # Mark as unlocked
@@ -108,7 +120,7 @@ ${appMenuEntries}
     app_list=$(printf "%s\n" "''${!apps[@]}" | sort)
     
     # Prompt user to select an application
-    selected_app=$(echo -e "$app_list" | ${pkgs.wofi}/bin/wofi --dmenu --prompt "Select Application:")
+    selected_app=$(echo -e "$app_list" | ${pkgs.wofi}/bin/wofi --dmenu --prompt "// apps")
     
     # If an application is selected, execute it
     if [ -n "$selected_app" ]; then
@@ -119,6 +131,34 @@ ${appMenuEntries}
         eval "$app_command" &
       fi
     fi
+  '';
+
+  # Workspace launcher (SUPER+SHIFT+SPACE). GTK card picker over
+  # my.workspaceMenu.presets; see scripts/workspace-launcher.py. Launching a
+  # preset runs its setup commands, spawns each window, waits for it to map,
+  # then applies dwindle splits and sizes. Running it again closes the picker.
+  workspace-menu = pkgs.writeShellScriptBin "workspace-menu" ''
+    if ${pkgs.procps}/bin/pkill -f workspace-launcher.py; then
+      exit 0
+    fi
+    export WORKSPACE_PRESETS=${lib.escapeShellArg workspaceMenuJson}
+    export GI_TYPELIB_PATH=${lib.makeSearchPath "lib/girepository-1.0" [
+      pkgs.glib.out
+      pkgs.at-spi2-core
+      pkgs.gdk-pixbuf
+      pkgs.gsettings-desktop-schemas
+      pkgs.harfbuzz
+      pkgs.pango.out
+      pkgs.gtk3
+      pkgs.gobject-introspection
+    ]}
+    export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}:''${XDG_DATA_DIRS:-/run/current-system/sw/share}"
+    export PATH=${lib.makeBinPath [
+      pkgs.hyprland
+      pkgs.libnotify
+      pkgs.libvirt
+    ]}:$PATH
+    exec ${pkgs.python3.withPackages (ps: [ ps.pygobject3 ps.pycairo ])}/bin/python3 ${../scripts/workspace-launcher.py}
   '';
 
   # Simple wallpaper switcher that launches waypaper
@@ -143,12 +183,69 @@ ${appMenuEntries}
     esac
   '';
 
+  # Quick-settings HUD (SUPER+X). GTK dialog with WASD/arrow navigation;
+  # see scripts/quick-settings.py. Running it again closes the open one.
+  quick-settings = pkgs.writeShellScriptBin "quick-settings" ''
+    if ${pkgs.procps}/bin/pkill -f quick-settings.py; then
+      exit 0
+    fi
+    export GI_TYPELIB_PATH=${lib.makeSearchPath "lib/girepository-1.0" [
+      pkgs.glib.out
+      pkgs.at-spi2-core
+      pkgs.gdk-pixbuf
+      pkgs.gsettings-desktop-schemas
+      pkgs.harfbuzz
+      pkgs.pango.out
+      pkgs.gtk3
+      pkgs.gobject-introspection
+    ]}
+    export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}:''${XDG_DATA_DIRS:-/run/current-system/sw/share}"
+    export PATH=${lib.makeBinPath [
+      pkgs.pamixer
+      pkgs.playerctl
+      pkgs.brightnessctl
+      pkgs.ddcutil
+      pkgs.hyprland
+    ]}:$PATH
+    exec ${pkgs.python3.withPackages (ps: [ ps.pygobject3 ps.pycairo ])}/bin/python3 ${../scripts/quick-settings.py}
+  '';
+
+  # Clipboard history HUD (SUPER+SHIFT+V). Same styling as quick-settings;
+  # see scripts/clipboard-history.py. History is collected by the cliphist
+  # user service (services.cliphist in hyprland.nix). Running it again
+  # closes the open one.
+  clipboard-menu = pkgs.writeShellScriptBin "clipboard-menu" ''
+    if ${pkgs.procps}/bin/pkill -f clipboard-history.py; then
+      exit 0
+    fi
+    export GI_TYPELIB_PATH=${lib.makeSearchPath "lib/girepository-1.0" [
+      pkgs.glib.out
+      pkgs.at-spi2-core
+      pkgs.gdk-pixbuf
+      pkgs.gsettings-desktop-schemas
+      pkgs.harfbuzz
+      pkgs.pango.out
+      pkgs.gtk3
+      pkgs.gobject-introspection
+    ]}
+    export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}:''${XDG_DATA_DIRS:-/run/current-system/sw/share}"
+    export PATH=${lib.makeBinPath [
+      pkgs.cliphist
+      pkgs.wl-clipboard
+      pkgs.hyprland
+    ]}:$PATH
+    exec ${pkgs.python3.withPackages (ps: [ ps.pygobject3 ps.pycairo ])}/bin/python3 ${../scripts/clipboard-history.py}
+  '';
+
 in
 {
   home.packages = [
     lock-script
     app-menu
+    workspace-menu
     wallpaper-switcher
     screenshot
+    quick-settings
+    clipboard-menu
   ];
 }

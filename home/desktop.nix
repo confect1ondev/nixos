@@ -51,29 +51,27 @@
           def get_embedded_css():
               return """
           :root {
-              /* Background and Base Colors - matching Hyprland theme */
-              --background: #0a0e14;
-              --foreground: #b3b1ad;
-              --cursor: #b3b1ad;
-          
-              /* Accent Colors - blue theme matching waybar */
-              --accent-primary: #59c2ff;
-              --accent-secondary: #39bae6;
-              --accent-dim: #0d1016;
-              
-              /* Text Colors */
-              --text-primary: #b3b1ad;
-              --text-secondary: #626a73;
-              --text-bright: #e6e1cf;
-              
-              /* UI Colors */
-              --border-color: #39bae6;
-              --hover-bg: #0d1016;
-              --input-bg: #0d1016;
-              
-              /* Font Stack */
+              /* kxra.me palette */
+              --background: #07070c;
+              --panel: #10101e;
+              --foreground: #c9ccea;
+
+              --accent-primary: #4df0ff;
+              --accent-violet: #a04bff;
+              --accent-red: #ff2147;
+
+              --text-primary: #c9ccea;
+              --text-secondary: #9ea2c4;
+              --text-bright: #f3f4ff;
+
+              --line: rgba(120, 140, 255, 0.18);
+              --wire: rgba(80, 120, 255, 0.07);
+              --hover-bg: rgba(77, 240, 255, 0.06);
+              --input-bg: #10101e;
+
               --font: "JetBrainsMono Nerd Font", "JetBrains Mono", "Hack", "DejaVu Sans Mono", "Consolas", monospace;
-              --branch: 2px solid var(--border-color);
+              --display: "Chakra Petch", var(--font);
+              --branch: 1px solid rgba(120, 140, 255, 0.35);
           }
           
           html {
@@ -93,7 +91,13 @@
           }
           
           body {
-              background: var(--background);
+              /* Ambient blooms + base gradient, same layering as kxra.me */
+              background:
+                  radial-gradient(1200px 700px at 90% -10%, rgba(106, 59, 255, 0.18), transparent 60%),
+                  radial-gradient(900px 600px at -10% 20%, rgba(58, 91, 255, 0.16), transparent 55%),
+                  radial-gradient(800px 500px at 50% 110%, rgba(160, 75, 255, 0.12), transparent 60%),
+                  linear-gradient(180deg, #07070c 0%, #0a0a16 100%);
+              background-attachment: fixed;
               color: var(--foreground);
               font-family: var(--font);
               margin: 0;
@@ -103,14 +107,32 @@
               align-items: center;
               justify-content: center;
           }
-          
+
+          /* Faint wireframe grid, masked so it fades toward the edges */
+          body::before {
+              content: "";
+              position: fixed;
+              inset: 0;
+              pointer-events: none;
+              z-index: 0;
+              background-image:
+                  linear-gradient(var(--wire) 1px, transparent 1px),
+                  linear-gradient(90deg, var(--wire) 1px, transparent 1px);
+              background-size: 48px 48px;
+              mask-image: radial-gradient(ellipse at 50% 20%, #000 40%, transparent 85%);
+              -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 40%, transparent 85%);
+              opacity: 0.55;
+          }
+
           .container {
+              position: relative;
+              z-index: 1;
               width: 85%;
               max-width: 1400px;
               padding: 3rem;
-              background: rgba(13, 16, 22, 0.5);
-              border: 1px solid var(--border-color);
-              border-radius: 8px;
+              background: rgba(16, 16, 30, 0.55);
+              border: 1px solid var(--line);
+              border-radius: 4px;
               backdrop-filter: blur(10px);
               box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
           }
@@ -121,26 +143,32 @@
               }
           }
           
+          /* Prompt lines are kickers: Chakra Petch, uppercase, letterspaced */
           .prompt {
-              font-family: var(--font);
+              font-family: var(--display);
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.25em;
+              font-size: 0.8rem;
               color: var(--accent-primary);
-              font-weight: bold;
               margin-bottom: 1rem;
           }
-          
+
           .prompt~.prompt {
               padding: 1.5rem 0 0.5rem;
           }
-          
+
+          /* The lambda is the red tick */
           span {
-              color: var(--accent-secondary);
+              color: var(--accent-red);
+              text-shadow: 0 0 14px rgba(255, 33, 71, 0.55);
           }
-          
+
           h1 {
               display: inline;
-              font-family: var(--font);
+              font-family: var(--display);
               font-size: 1rem;
-              font-weight: 600;
+              font-weight: 700;
               color: var(--text-bright);
           }
           
@@ -182,21 +210,22 @@
               height: 0.5rem;
           }
           
+          /* Links rest in body ink; hover lifts to cyan with the site's glow */
           a {
               font-family: var(--font);
               font-size: 0.9rem;
-              color: var(--accent-primary);
+              color: var(--text-secondary);
               text-decoration: none;
               outline: none;
-              transition: all 0.2s ease;
+              transition: color 0.15s ease, text-shadow 0.15s ease;
               padding: 2px 6px;
               border-radius: 4px;
           }
-          
+
           a:hover {
-              color: var(--text-bright);
+              color: var(--accent-primary);
               background: var(--hover-bg);
-              box-shadow: 0 0 0 1px var(--border-color);
+              text-shadow: 0 0 12px rgba(77, 240, 255, 0.45);
           }
           
           form {
@@ -213,17 +242,17 @@
               font-size: 0.9rem;
               color: var(--text-bright);
               background-color: var(--input-bg);
-              border: 2px solid var(--border-color);
+              border: 1px solid var(--line);
               border-radius: 4px;
               padding: 8px 12px;
               width: 300px;
-              transition: all 0.2s ease;
+              transition: border-color 0.15s ease, box-shadow 0.15s ease;
           }
-          
+
           input:focus {
               outline: none;
               border-color: var(--accent-primary);
-              box-shadow: 0 0 0 3px rgba(89, 194, 255, 0.2);
+              box-shadow: 0 0 18px rgba(77, 240, 255, 0.25);
           }
           
           .row {
@@ -285,6 +314,7 @@
                         <ul>
                           <li><a href="https://discord.com/channels/@me/">discord</a></li>
                           <li><a href="https://www.youtube.com/">youtube</a></li>
+                          <li><a href="https://x.com/">twitter</a></li>
                           <li><a href="https://www.amazon.com/">amazon</a></li>
                           <li><a href="https://www.github.com/">github</a></li>
                           <li><a href="https://www.reddit.com/">reddit</a></li>
@@ -305,6 +335,7 @@
                         <ul>
                           <li><a href="https://claude.ai/">claude</a></li>
                           <li><a href="https://mail.google.com/">gmail</a></li>
+                          <li><a href="https://calendar.google.com/">google calendar</a></li>
                           <li>
                             <a href="https://drive.google.com/">google drive</a>
                             <ul>
@@ -353,9 +384,9 @@
               <div class="prompt">
                 ~ <span>λ</span> google
               </div>
-              <form action="https://www.google.com/search" method="GET">
+              <form action="https://www.google.com/search" method="GET" autocomplete="off">
                 <h1>search:</h1>
-                <input autofocus="autofocus" name="q" type="text"/>
+                <input autofocus="autofocus" name="q" type="text" autocomplete="off"/>
               </form>
             </div>
           </body>

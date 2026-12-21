@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 # Single eDP panel + isLaptop flag (enables hyprgrass touch gestures and
-# virtual keyboard). No app-menu entries by default — fill in my.appMenu.apps
+# virtual keyboard). No app-menu entries by default; fill in my.appMenu.apps
 # if you want SUPER+SPACE to show a launcher here.
 {
   my.desktop = {

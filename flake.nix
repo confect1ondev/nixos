@@ -24,9 +24,13 @@
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, firefox-addons, hytale-launcher, witr, claude-code-nix }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, firefox-addons, hytale-launcher, witr, claude-code-nix, spicetify-nix }@inputs:
   let
     system = "x86_64-linux";
 
@@ -39,6 +43,12 @@
         config.allowUnfree = true;
       };
     };
+
+    # The audio/x-wav MIME fix now lives at home/mime.nix as a user-level
+    # XDG MIME package. Avoids the build-time overlay that invalidated the
+    # binary cache for shared-mime-info -> glib -> gtk -> firefox/thunderbird
+    # /electron. GIO consults the user MIME db first, so the fix still wins
+    # at runtime for all GTK apps in the session.
 
     # Shared special args for all modules
     specialArgs = { inherit inputs; };

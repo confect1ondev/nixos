@@ -12,25 +12,25 @@ let
     default-timeout=10000
     ignore-timeout=1
     
-    # Layout and appearance - enhanced for beauty
-    font=Fira Code Medium 12
+    # Layout and appearance - kxra.me card: panel bg, hairline rim, 4px radius
+    font=Chakra Petch 11
     width=440
     height=160
     margin=20
     padding=20,25
-    border-size=3
-    border-radius=16
+    border-size=1
+    border-radius=4
     max-icon-size=64
     markup=1
     max-visible=5
     layer=overlay
     anchor=top-right
-    
-    # Enhanced Catppuccin Mocha color scheme
-    background-color=#1E1E2EF0
-    text-color=#CDD6F4
-    border-color=#89B4FA
-    progress-color=over #89B4FA
+
+    # kxra.me palette: blue-black panel, blue-violet hairline, soft ink text
+    background-color=#10101EF0
+    text-color=#C9CCEA
+    border-color=#788CFF55
+    progress-color=over #4DF0FF
     
     # Icons
     icons=1
@@ -53,54 +53,47 @@ let
     outer-margin=0,0,10,0
     
     # URGENCY LEVELS
-    # Low urgency - subtle gray
+    # Low urgency - dim text, fainter rim
     [urgency=low]
-    background-color=#1E1E2EE0
-    text-color=#A6ADC8
-    border-color=#6C7086
+    background-color=#0C0C18E0
+    text-color=#9EA2C4
+    border-color=#788CFF2E
     default-timeout=6000
-    
-    # Critical urgency - red alert theme, NEVER auto-dismiss
+
+    # Critical urgency - red rim and faint red fill like the site's
+    # "featured" tag. Never auto-dismiss.
     [urgency=critical]
-    background-color=#2D1B2BF0
-    text-color=#F38BA8
-    border-color=#F38BA8
-    border-size=4
+    background-color=#1A0C14F0
+    text-color=#FF2147
+    border-color=#FF2147
+    border-size=2
     default-timeout=0
     ignore-timeout=0
-    
-    # APP-SPECIFIC THEMES
+
+    # APP-SPECIFIC RIMS - stay inside the palette: cyan, violet, blue
     [app-name=Spotify]
-    background-color=#1B2D1BF0
-    border-color=#A6E3A1
-    
+    border-color=#4DF0FF
+
     [app-name=spotify]
-    background-color=#1B2D1BF0
-    border-color=#A6E3A1
-    
+    border-color=#4DF0FF
+
     [app-name=Vesktop]
-    background-color=#2B1B2DF0
-    border-color=#CBA6F7
+    border-color=#A04BFF
 
     [app-name=vesktop]
-    background-color=#2B1B2DF0
-    border-color=#CBA6F7
-    
+    border-color=#A04BFF
+
     [app-name=Firefox]
-    background-color=#2D2B1BF0
-    border-color=#FAB387
-    
+    border-color=#3A5BFF
+
     [app-name=firefox]
-    background-color=#2D2B1BF0
-    border-color=#FAB387
-    
+    border-color=#3A5BFF
+
     [app-name=Code]
-    background-color=#1B1D2DF0
-    border-color=#74C7EC
-    
+    border-color=#4DF0FF
+
     [app-name=code]
-    background-color=#1B1D2DF0
-    border-color=#74C7EC
+    border-color=#4DF0FF
   '';
   
   # Wrapper script that runs mako with our config

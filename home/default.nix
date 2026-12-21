@@ -13,6 +13,7 @@
     ./waybar.nix
     ./starship.nix
     ./firefox.nix
+    ./mime.nix
     ./waypaper.nix
     ./wallpaper-init.nix
   ];

@@ -25,54 +25,62 @@
       cursor_shape = "block";
       cursor_blink_interval = 0;
 
-      # Catppuccin Mocha color scheme
-      # Background and foreground
-      foreground = "#CDD6F4";
-      background = "#1A1B26";
-      selection_foreground = "#11111B";
-      selection_background = "#F5E0DC";
+      # kxra.me palette: blue-black base, soft ink text, cyan cursor.
+      # Green/yellow have no slot on the site so they're cool-shifted to fit.
+      foreground = "#C9CCEA";
+      background = "#07070C";
+      selection_foreground = "#07070C";
+      selection_background = "#4DF0FF";
+      cursor = "#4DF0FF";
+      cursor_text_color = "#07070C";
 
       # URL styling
-      url_color = "#F5E0DC";
+      url_color = "#4DF0FF";
 
-      # Terminal colors (Catppuccin Mocha palette)
-      color0 = "#45475A";   # black
-      color1 = "#F38BA8";   # red
-      color2 = "#A6E3A1";   # green
-      color3 = "#F9E2AF";   # yellow
-      color4 = "#89B4FA";   # blue
-      color5 = "#F5C2E7";   # magenta
-      color6 = "#94E2D5";   # cyan
-      color7 = "#BAC2DE";   # white
+      # Terminal colors
+      color0 = "#1B1C2E";   # black
+      color1 = "#FF2147";   # red
+      color2 = "#3DF2A6";   # green (mint, cool-shifted)
+      color3 = "#E8D582";   # yellow (muted gold)
+      color4 = "#3A5BFF";   # blue
+      color5 = "#A04BFF";   # magenta (violet)
+      color6 = "#4DF0FF";   # cyan
+      color7 = "#C9CCEA";   # white
 
       # Bright colors
-      color8 = "#585B70";    # bright black
-      color9 = "#F38BA8";    # bright red
-      color10 = "#A6E3A1";   # bright green
-      color11 = "#F9E2AF";   # bright yellow
-      color12 = "#89B4FA";   # bright blue
-      color13 = "#F5C2E7";   # bright magenta
-      color14 = "#94E2D5";   # bright cyan
-      color15 = "#A6ADC8";   # bright white
+      color8 = "#3A3D5C";    # bright black
+      color9 = "#FF5C7A";    # bright red
+      color10 = "#6FF7C0";   # bright green
+      color11 = "#F2E6A0";   # bright yellow
+      color12 = "#7C92FF";   # bright blue
+      color13 = "#C184FF";   # bright magenta
+      color14 = "#8CF6FF";   # bright cyan
+      color15 = "#F3F4FF";   # bright white
 
       # Additional styling
       window_padding_width = 8;
       hide_window_decorations = "yes";
       confirm_os_window_close = 0;
+      # Slight translucency so Hyprland's blur gives it the same frosted-panel
+      # depth as the bar.
+      background_opacity = "0.92";
       
       # Performance and behavior
       repaint_delay = 10;
       input_delay = 3;
       sync_to_monitor = "yes";
       
-      # Tab styling
-      tab_bar_style = "powerline";
-      tab_powerline_style = "slanted";
+      # Tab styling: hairline separators instead of powerline slants, matching
+      # the bar's divider language. Active tab is cyan like every other
+      # "you are here" marker.
+      tab_bar_style = "separator";
+      tab_separator = " │ ";
       tab_title_template = "{title}{' :{}:'.format(num_windows) if num_windows > 1 else ''}";
-      active_tab_foreground = "#11111B";
-      active_tab_background = "#CBA6F7";
-      inactive_tab_foreground = "#CDD6F4";
-      inactive_tab_background = "#181825";
+      active_tab_foreground = "#4DF0FF";
+      active_tab_background = "#10101E";
+      inactive_tab_foreground = "#9EA2C4";
+      inactive_tab_background = "#07070C";
+      tab_bar_background = "#07070C";
     };
     
     # Extra configuration
@@ -81,12 +89,12 @@
       shell_integration enabled no-cursor
       
       # Mark colors for shell integration
-      mark1_foreground black
-      mark1_background #98d3cb
-      mark2_foreground black
-      mark2_background #f2dcd3
-      mark3_foreground black
-      mark3_background #f274bc
+      mark1_foreground #07070C
+      mark1_background #4DF0FF
+      mark2_foreground #07070C
+      mark2_background #A04BFF
+      mark3_foreground #07070C
+      mark3_background #FF2147
     '';
   };
 }

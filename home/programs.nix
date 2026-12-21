@@ -14,7 +14,7 @@
     glib
     gtk3
 
-    # Hyprland utilities — core to the WM functioning
+    # Hyprland utilities
     waybar
     wofi
     swaylock-effects

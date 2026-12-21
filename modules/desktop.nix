@@ -11,6 +11,11 @@
   services.displayManager.sddm.enable = false;
   services.xserver.displayManager.startx.enable = false;
 
+  # DDC/CI monitor brightness control (quick-settings HUD uses ddcutil).
+  # Adds the i2c group + udev rules; group change needs a re-login.
+  hardware.i2c.enable = true;
+  users.users.${config.my.username}.extraGroups = [ "i2c" ];
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = config.my.keyboard.layout;
@@ -42,8 +47,8 @@
     NAutoVTs=3
   '';
 
-  # Auto-start Hyprland on TTY1 only
-  # This ensures Hyprlock is the first thing users see, and that it can't just be bypassed by flipping to a dif tty
+  # Auto-start Hyprland on TTY1 only, so Hyprlock runs before anything else
+  # and you can't bypass it by jumping to another tty.
   environment.loginShellInit = ''
     if [[ -z "$DISPLAY" ]] && [[ "$(tty)" == "/dev/tty1" ]]; then      
       # Start Hyprland which will immediately show Hyprlock
@@ -55,10 +60,18 @@
   programs.hyprland.enable = true;
   programs.hyprlock.enable = true;
 
-  # XDG Desktop Portals (needed for file dialogs in Electron apps like Signal)
+  # XDG Desktop Portals. xdg-desktop-portal-hyprland is pulled in automatically
+  # by programs.hyprland and answers ScreenCast/Screenshot. GTK handles file
+  # dialogs. We pin the backends explicitly so GTK doesn't answer ScreenCast
+  # first and hand back an unusable source.
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.hyprland = {
+      default = [ "hyprland" "gtk" ];
+      "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
+      "org.freedesktop.impl.portal.Screenshot" = [ "hyprland" ];
+    };
   };
 
   # Hint electron apps to use Wayland

@@ -11,7 +11,7 @@
       height = 400;
       location = "center";
       show = "drun";
-      prompt = "Search...";
+      prompt = "// run";
       filter_rate = 100;
       allow_markup = true;
       no_actions = true;
@@ -34,100 +34,84 @@
     };
     
     style = ''
-      /* Main window styling */
+      /* kxra.me card: blue-black panel, blue-violet hairline, 4px radius.
+         Cyan marks the selection, nothing slides or scales. */
       window {
         margin: 0px;
-        border: 2px solid #4a90e2;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-        font-family: "Inter", "SF Pro Display", "Roboto", sans-serif;
+        border: 1px solid rgba(120, 140, 255, 0.35);
+        border-radius: 4px;
+        background: rgba(7, 7, 12, 0.96);
+        font-family: "Chakra Petch", "JetBrainsMono Nerd Font", sans-serif;
         font-size: 14px;
-        font-weight: 500;
-        color: #e0e0e0;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        animation: slideIn 0.2s ease-out;
+        font-weight: 700;
+        color: #c9ccea;
       }
-      
-      @keyframes slideIn {
-        from {
-          opacity: 0;
-          transform: translateY(-10px) scale(0.98);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-      
-      /* Input field styling */
+
+      /* Input: panel field with hairline rim; focus lifts it to cyan with a
+         soft glow, the site's focus treatment. */
       #input {
         margin: 12px;
-        padding: 12px 16px;
-        border: 2px solid #3a3a3a;
-        background: rgba(45, 45, 45, 0.8);
-        border-radius: 8px;
-        color: #e0e0e0;
-        font-size: 16px;
-        font-weight: 500;
-        transition: all 0.2s ease;
-        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        padding: 10px 14px;
+        border: 1px solid rgba(120, 140, 255, 0.18);
+        background: rgba(16, 16, 30, 0.9);
+        border-radius: 4px;
+        color: #f3f4ff;
+        font-size: 15px;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
       }
-      
+
       #input:focus {
-        border-color: #4a90e2;
-        background: rgba(74, 144, 226, 0.1);
-        box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+        border-color: #4df0ff;
+        box-shadow: 0 0 18px rgba(77, 240, 255, 0.25);
       }
-      
+
       #input image {
-        color: #4a90e2;
+        color: #9ea2c4;
         margin-right: 8px;
       }
-      
-      /* Container styling */
+
       #inner-box {
         margin: 8px;
         border: none;
         background: transparent;
       }
-      
+
       #outer-box {
         margin: 0px;
         border: none;
         background: transparent;
       }
-      
+
       #scroll {
         margin: 0px 8px 8px 8px;
         border: none;
         background: transparent;
       }
-      
-      /* List entries */
+
+      /* Entries sit quiet in mute; hover brightens, selection gets the site's
+         tag treatment: cyan text, 1px cyan rim, faint cyan fill. */
       #entry {
-        padding: 12px 16px;
+        padding: 10px 14px;
         margin: 2px 0;
-        border: none;
-        border-radius: 8px;
+        border: 1px solid transparent;
+        border-radius: 4px;
         background: transparent;
-        color: #e0e0e0;
-        transition: all 0.15s ease;
+        color: #9ea2c4;
+        transition: color 0.15s ease, border-color 0.15s ease;
       }
-      
+
       #entry:hover {
-        background: rgba(74, 144, 226, 0.15);
-        transform: translateX(4px);
+        color: #c9ccea;
+        border-color: rgba(120, 140, 255, 0.18);
       }
-      
+
       #entry:selected {
-        background: linear-gradient(90deg, #4a90e2 0%, #357abd 100%);
-        color: #ffffff;
-        font-weight: 600;
-        box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
-        transform: translateX(4px);
+        background: rgba(77, 240, 255, 0.06);
+        border-color: #4df0ff;
+        color: #4df0ff;
+        box-shadow: 0 0 18px rgba(77, 240, 255, 0.15);
       }
-      
-      /* Text styling */
+
       #text {
         margin: 0px;
         border: none;
@@ -135,55 +119,39 @@
         color: inherit;
         font-weight: inherit;
       }
-      
+
       #text:selected {
         background: transparent;
         color: inherit;
       }
-      
-      /* Image/icon styling */
+
       #img {
         margin-right: 12px;
-        border-radius: 6px;
-        transition: all 0.15s ease;
+        border-radius: 2px;
       }
-      
-      #entry:selected #img {
-        transform: scale(1.05);
-      }
-      
-      /* Scrollbar styling */
+
       scrollbar {
-        width: 6px;
+        width: 4px;
         background: transparent;
       }
-      
+
       scrollbar slider {
-        background: rgba(74, 144, 226, 0.5);
-        border-radius: 3px;
+        background: rgba(120, 140, 255, 0.25);
+        border-radius: 2px;
         min-height: 20px;
       }
-      
+
       scrollbar slider:hover {
-        background: rgba(74, 144, 226, 0.7);
+        background: rgba(77, 240, 255, 0.5);
       }
-      
-      /* Additional refinements */
+
       tooltip {
-        background: rgba(26, 26, 26, 0.95);
-        color: #e0e0e0;
-        border: 1px solid #4a90e2;
-        border-radius: 6px;
+        background: rgba(16, 16, 30, 0.97);
+        color: #c9ccea;
+        border: 1px solid rgba(120, 140, 255, 0.35);
+        border-radius: 4px;
         padding: 8px 12px;
         font-size: 12px;
-      }
-      
-      /* Responsive design for smaller screens */
-      @media (max-width: 800px) {
-        window {
-          width: 90vw;
-          max-width: 500px;
-        }
       }
     '';
   };

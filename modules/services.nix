@@ -21,8 +21,8 @@ in
       };
 
       # Lazy-start MariaDB on first socket connection (Arch-style).
-      # Not true fd-passing — mariadb opens its own listener after start, so the
-      # triggering connection may fail/stall; retry once the daemon is up.
+      # Not true fd-passing: mariadb opens its own listener after start, so the
+      # triggering connection may fail/stall. Retry once the daemon is up.
       systemd.services.mysql.wantedBy = lib.mkForce [ ];
       systemd.tmpfiles.rules = [ "d /run/mysqld 0755 mysql mysql -" ];
       systemd.sockets.mysql = {
@@ -41,7 +41,7 @@ in
       # Monero daemon with enhanced security
       services.monero = {
         enable = true;
-        dataDir = "/var/lib/monero";
+        dataDir = cfg.monero.dataDir;
 
         rpc = {
           address = "127.0.0.1";  # only local access
@@ -79,7 +79,7 @@ in
         ProtectSystem = "strict";
         ProtectHome = true;
         NoNewPrivileges = true;
-        ReadWritePaths = [ "/var/lib/monero" ];
+        ReadWritePaths = [ cfg.monero.dataDir ];
       };
 
       # Wallet GUI ships with the daemon toggle so the user actually has a way to interact with it.

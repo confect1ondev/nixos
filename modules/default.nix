@@ -9,6 +9,7 @@
     ./audio.nix
     ./virtualization.nix
     ./services.nix
+    ./storage.nix
     ./programs.nix
     ./security.nix
     ./tools.nix

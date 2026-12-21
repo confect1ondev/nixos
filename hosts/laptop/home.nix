@@ -1,7 +1,7 @@
 { config, pkgs, my, lib, inputs, ... }:
 
 # Per-user home-manager packages for the laptop. Currently mirrors the desktop
-# loadout so behavior is preserved across the restructure — prune freely if
+# loadout so behavior is preserved across the restructure. Prune freely if
 # you don't actually use the heavyweight apps (IDEs, OBS, etc.) on the go.
 {
   home.packages = with pkgs; [
@@ -15,7 +15,7 @@
     obsidian
     tor-browser-bundle-bin
 
-    # Dev — IDEs, CLI tooling
+    # Dev: IDEs, CLI tooling
     vscode
     lazygit
     jetbrains.idea-community-bin
@@ -24,7 +24,7 @@
     inputs.self.packages.x86_64-linux.claude-monitor
     opencode
 
-    # Dev — toolchains
+    # Dev: toolchains
     cargo
     rustc
     nodejs_24

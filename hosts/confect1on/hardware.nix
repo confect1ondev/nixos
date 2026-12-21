@@ -18,8 +18,8 @@
 
   boot.kernelModules = [ "amdgpu" "i915" ];
 
-  # intel_pstate active-mode "powersave" governor — dynamic HWP scaling.
-  # Idle → low clocks; load → full turbo. See discussion in commit history.
+  # intel_pstate active-mode "powersave" governor, dynamic HWP scaling.
+  # Idle gives low clocks, load gives full turbo. See commit history for context.
   powerManagement.cpuFreqGovernor = "powersave";
 
   services.hardware.openrgb = {
@@ -51,11 +51,4 @@
 
   # Non-root USB access for liquidctl + proxmark
   services.udev.packages = [ pkgs.liquidctl pkgs.proxmark3-rrg ];
-
-  # Ollama with ROCm/AMD GPU support
-  services.ollama = {
-    enable = true;
-    acceleration = "rocm";
-    loadModels = [ "huihui_ai/gemma3-abliterated:12b" ];
-  };
 }
